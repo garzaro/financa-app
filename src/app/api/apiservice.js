@@ -1,29 +1,18 @@
 import axios from "axios";
-// import {getToken} from "../service/authService.js";
+import { registrarInterceptores } from "./interceptors.js";
 
-// console.log("Mostre API Base URL:", import.meta.env.VITE_API_BASE_URL);
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
-/**httpClient**/
-export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+/** Cliente HTTP compartilhado. */
+export const httpClient = axios.create({
+  baseURL,
   withCredentials: true,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
-  /**
-   timeout: parseInt(process.env.REACT_APP_API_TIMEOUT || 10000, 10),
-   * anotar
-   * */
 });
 
-// /**Interceptor de requisições: adiciona o toke JWT ao header Authorization, se existir mano**/
-// api.interceptors.request.use((config) => {
-//   const token = getToken();
-//   if ( token ) {
-//     config.headers.Authorization = `Bearer ${ token }`;
-//   }
-//   return config;
-// })
+registrarInterceptores(httpClient);
 
 /**
  * responsável por fazer requisições para toda a api
@@ -38,23 +27,30 @@ const Apiservice = (apiurl) => {
   return {
     //apiurl: apiurl,
     /**metodos**/
+
     post: (url, objeto) => {
       const requestUrl = `${apiurl}${url}`;
-      return api.post(requestUrl, objeto);
+      return httpClient.post(requestUrl, objeto);
     },
     put: (url, objeto) => {
       const requestUrl = `${apiurl}${url}`;
-      return api.put(requestUrl, objeto);
+      return httpClient.put(requestUrl, objeto);
     },
     delete:(url) => {
       const requestUrl = `${apiurl}${url}`;
-      return api.delete(requestUrl);
+      return httpClient.delete(requestUrl);
     },
     get: (url) => {
       const requestUrl = `${apiurl}${url}`;
-      return api.get(requestUrl);
+      return httpClient.get(requestUrl);
     },
   }
 }
+
 export default Apiservice;
 
+// registrarToken(token) {
+//   if (token){
+//     httpClient.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+//   }
+// },
