@@ -8,7 +8,7 @@ import {useAuth} from "@/auth/useAuth.js";
 /** NAVEGACAO SPA - HEADER **/
 function Navbar () {
   const navigate = useNavigate();
-  const { isAuthenticated, loggedUser, logout } = useAuth();
+  const { isAutenticado, usuarioLogado, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
@@ -50,7 +50,7 @@ function Navbar () {
             {/*mr-64*/}
             <ul className="flex items-center  px-4 mt-4 gap-12">
               {/*isLoggedIn*/}
-              { isAuthenticated ? ( // está?
+              { isAutenticado ? ( // está?
                 <>
                 <NavbarItem id="home" label="Home" to="/home" />
                 <NavbarItem
@@ -89,29 +89,29 @@ function Navbar () {
           {/** Desktop Login Button **/}
           <div className="hidden md:block">
             {/*isLoggedIn*/}
-            { isAuthenticated ? (
+            { isAutenticado ? (
               <div className="flex items-center gap-4">
 
                 {/** USUARIO  LOGADO **/}
                 <div className="flex items-center gap-2">
-                  <div className="w-36 h-6 text-sm bg-linear-to-br from-zinc-900 to-pink-600 rounded-lg flex
+                  <div className="w-48 h-9 text-sm bg-linear-to-br from-zinc-900 to-pink-600 rounded-lg flex
                   items-center justify-center "
                   >
-                    {/*<span className="text-zinc-200 font-bold text-sm " style={{ fontFamily: "Poppins" }}>*/}
-                    {/*  { loggedUser && (*/}
-                    {/*    <p className="flex items-center justify-center gap-1 text-sm mt-3">*/}
-                    {/*      /!*Olá, <span className="capitalize"> { loggedUser.email }</span>*!/*/}
-                    {/*      <span className="text-sm text-zinc-300"> { loggedUser.email }</span>*/}
-                    {/*    </p>*/}
-                    {/*  )}*/}
-                    {/*</span>*/}
-                    { loggedUser?.nome && (
-                      <div>
-                        <span>
-                          { loggedUser.nome }
-                        </span>
-                      </div>
-                    )}
+                    <span className="text-zinc-200 font-bold text-sm " style={{ fontFamily: "Poppins" }}>
+                      { usuarioLogado && (
+                        <p className="flex items-center justify-center gap-1 text-sm mt-3">
+                          Usuário: <span className="capitalize"> {usuarioLogado.nomeCompleto }</span>
+                          <span className="text-sm text-zinc-300"> { usuarioLogado.email }</span>
+                        </p>
+                      )}
+                    </span>
+                    {/*{ (usuarioLogado?.nomeCompleto || usuarioLogado?.email) && (*/}
+                    {/*  <div>*/}
+                    {/*    <span>*/}
+                    {/*      { usuarioLogado.nomeCompleto || usuarioLogado.email }*/}
+                    {/*    </span>*/}
+                    {/*  </div>*/}
+                    {/*)}*/}
                   </div>
                 </div>
 
