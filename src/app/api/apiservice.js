@@ -14,6 +14,14 @@ export const httpClient = axios.create({
 
 registrarInterceptores(httpClient);
 
+axios.interceptors
+  .response
+  .use((response) => {
+    return response;
+  }, (error) => {
+    return Promise.reject(error);
+  });
+
 /**
  * responsável por fazer requisições para toda a api
  * ${apiurl}${url} = server/url

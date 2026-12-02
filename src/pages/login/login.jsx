@@ -12,7 +12,9 @@ import { mensagemDeErro } from "@/components/utils/toastr.jsx";
 
 /**
  * TOD0-list
+ * [] Apos login, ataulizar a pagina volta pra tela de login
  * [] Apos logout o proximo formulario de login esta redirecionado para /
+ *
  *
  * **/
 
@@ -21,22 +23,11 @@ function LoginForm() {
   const { login } = useAuth();
   const usuarioService = UsuarioService();
   const { register, handleSubmit, formState: { errors } } = useForm();
-  const [email, setEmail] = useState('');
-  const [senha, setSenha] = useState('');
   const [mostrarSenhaLogin, setMostrarSenhaLogin] = useState(false)
   const navigate = useNavigate();
   const location = useLocation();
   const [loading, setLoading] = useState(false);
   const destinationBack = location.state?.from?.pathname || '/home'; //home
-
-  const limparCampo = (fieldName) => {
-    setValue(fieldName, "", {
-      shouldDirty: true,
-      shouldTouch: true,
-      shouldValidate: true,
-    });
-    focus(fieldName);
-  };
 
   /**
    * logar
@@ -47,23 +38,17 @@ function LoginForm() {
     usuarioService.autenticar({
       email: data.email,
       senha: data.senha,
-    }).then(response => {
-      // O axios encapsula a resposta, os dados do backend estão em response.data
-      // const token = response.data.token;
-      // console.log("Traz o Token no corpo da resposta: ", token);
-      const user = response.data;
-      console.log("Traz o usuario no corpo da resposta: ", user);
-      login(null, user);
+    }).then((response) => {
+      const tokenDto = response.data;
+      login(tokenDto);
 
       setTimeout(() => navigate(destinationBack, { replace: true }), 700);
-
-    }).catch(err => {
+    }).catch((err) => {
       setLoading(false);
       mensagemDeErro(
-        err.response?.data || "Erro ao autenticar",
-        err.response?.data?.message,
-        err.response?.data?.code,
-        err.response?.status
+        err.response?.data?.mensagem ||
+        err.response?.data?.erros?.[0]?.mensagem ||
+        "Erro ao autenticar"
       );
     });
   };

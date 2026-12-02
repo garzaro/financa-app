@@ -6,9 +6,10 @@ import {createContext} from "react";
  * Espalha por toda a aplicação.
  * **/
 export const AuthContext = createContext({
-  isAuthenticated: false,
-  loggedUser: null,
-  login: async (token, user) => {},
+  isAutenticado: false,
+  isLoading: true,
+  usuarioLogado: null,
+  login: async () => {},
   logout: () => {},
 });
 
