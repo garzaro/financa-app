@@ -11,12 +11,16 @@ const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-export default function AlertDialogSlide() {
+export default function AlertDialogSlide({
+  open = false,
+  title,
+  description,
+  decription,
+  onClose,
+  onClick,
+}) {
   return (
     <React.Fragment>
-      {/*<Button variant="outlined" onClick={handleClickOpen}>*/}
-      {/*  Slide in alert dialog*/}
-      {/*</Button>*/}
       <Dialog
         open={open}
         slots={{
@@ -29,7 +33,7 @@ export default function AlertDialogSlide() {
         <DialogTitle>{title}</DialogTitle>
         <DialogContent>
           <DialogContentText id="alert-dialog-slide-description">
-            {decription}
+            {description ?? decription}
           </DialogContentText>
         </DialogContent>
         <DialogActions>
