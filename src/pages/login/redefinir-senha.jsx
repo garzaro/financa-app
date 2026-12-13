@@ -1,4 +1,4 @@
-import {Link, useLocation, useNavigate} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import {useState} from "react";
 
 import Astered from "@/components/utils/astered.jsx";
@@ -8,7 +8,6 @@ import FormGroup from "@/components/template/formGroup.jsx";
 import SenhaVisibilityToggle from "@/components/utils/senhaVisibilityToggle.jsx";
 import {Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card.jsx";
 import Button from "@mui/material/Button";
-import passwordValidator from 'password-validator';
 import {mensagemDeAlerta, mensagemDeSucesso} from "@/components/utils/toastr.jsx";
 import ServiceUsuario from "@/app/service/usuarioService.js";
 
@@ -26,14 +25,6 @@ const INITIAL_STRENGTH = {
   level: "fraca",
   percentage: 0,
 };
-const resetForm = () => ({
-  password: "",
-  confirmPassword: "",
-  criteria: INITIAL_CRITERIA,
-  strength: INITIAL_STRENGTH,
-});
-
-
 export default function RedefinirSenha() {
   const usuarioService = ServiceUsuario();
   const {register, handleSubmit, formState:{errors}} = useForm({
@@ -45,11 +36,6 @@ export default function RedefinirSenha() {
     }});
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
-
-  const handlePasswordChange = ( value ) => {
-    const noSpace = removeSpaces( value );
-    const criteria = passwordValidator().validate( noSpace, { list: true } );
-  }
 
   const togglePasswordVisibility = () => {
     setShowPassword( !showPassword );
@@ -66,7 +52,7 @@ export default function RedefinirSenha() {
       senha: data.senha,
     }
     usuarioService.salvar( senha )
-      .then(response => {
+      .then(() => {
         mensagemDeSucesso("Senha alterada com sucesso! Faça o login para continuar")
         if (mensagemDeSucesso){
           return <CircularProgress />
@@ -79,11 +65,6 @@ export default function RedefinirSenha() {
         "Erro inesperdo ao alterar a senha. Tente novamente mais tarde.")
     });
   }
-
-  const onSubmit = (data) => {
-    console.log(data);
-    console.log(require.resolve('password-validator'));
-  };
 
   return (
     <div className="min-h-screen bg-zinc-900 flex flex-col">
