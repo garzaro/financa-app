@@ -11,7 +11,7 @@ import Apiservice from "../api/apiservice.js";
 
 const usuarioApi = Apiservice('/api/auth');
 
-const ServiceUsuario = (credentials) =>{
+const ServiceUsuario = () =>{
   return{
     autenticar: (credentials) => {
       return usuarioApi.post('/sign-in', credentials);
@@ -22,7 +22,7 @@ const ServiceUsuario = (credentials) =>{
     },
 
     buscarSaldoPorUsuario: (id) => {
-      return usuarioApi.get(`/${id}/saldo`); {/**template string ``*/}
+      return usuarioApi.get(`/${id}/saldo`);
     },
   };
 };
