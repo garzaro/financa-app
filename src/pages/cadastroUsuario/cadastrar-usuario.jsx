@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {Link, useNavigate} from "react-router-dom";
 import {useForm} from "react-hook-form";
 import ReactPasswordChecklist from "react-password-checklist";
@@ -79,7 +79,6 @@ const CadastrarUsuario = () => {
   const [showSenha, setShowSenha] = useState(false);
   const [showSenhaConfirmada, setShowSenhaConfirmada] = useState(false);
   const [isValid, setIsValid] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const usuarioService = ServiceUsuario();
 
@@ -96,7 +95,7 @@ const CadastrarUsuario = () => {
     }
     // console.log("Mostrando os dados do usuario: ", payload)
     usuarioService.salvar(payload)
-      .then(response => {
+      .then(() => {
         mensagemDeSucesso("Usuario cadastrado com sucesso! Faça o login para continuar")
         /**if (mensagemDeSucesso){
          return <CircularProgress />
