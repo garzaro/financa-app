@@ -5,7 +5,7 @@ import {FormControl, Grid, InputLabel, MenuItem, Select, TextField} from "@mui/m
 
 
 export default function CriptomoedaFormField(
-  {control, register, setValue, reset,  errors, id}
+  {control, register, setValue, errors}
 ) {
   // monitorar os valores tempo real
   const valorCripto = useWatch({ control, name: "valorAtualAtivo" }); // nome no FORM_FIELDS
