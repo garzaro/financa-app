@@ -1,5 +1,5 @@
 import * as React from "react";
-import {useCallback, useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import {Controller, useForm} from "react-hook-form";
 import {useNavigate, useParams} from "react-router-dom";
 import Card from "../../components/template/card.jsx";
@@ -9,7 +9,7 @@ import {
   OutlinedInput, IconButton, Backdrop, Grid,
   CircularProgress, Container, FormGroup,
   InputLabel, Paper, Input, FormLabel, NativeSelect,
-  Stack, styled, InputAdornment, Typography,
+  Stack, InputAdornment, Typography,
   FormHelperText, Button, Tooltip
 } from "@mui/material";
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -17,7 +17,6 @@ import Reply from '@mui/icons-material/Reply';
 import {zodResolver} from "@hookform/resolvers/zod";
 import * as messages from "../../components/utils/toastr.jsx";
 import LancamentoService from "../../app/service/lancamentoService.js";
-import {LocalStorageService} from "../../app/service/localStorageService.js";
 import PanoDeFundo from "../../components/feedback/loader.jsx";
 import {LancamentoFormField} from "../../components/lancamento/lancamentoFormField.jsx";
 import SaveIcon from '@mui/icons-material/Save';
@@ -91,7 +90,7 @@ function CadastrarLancamento() {
     const lancamento = { descricao, valor, mes, ano, tipoLancamento, usuario: loggedUser.id }
     // servicoLancamento.validarLancamento(lancamento)
     await servicoLancamento.salvarLancamento(lancamento)
-      .then(response => {
+      .then(() => {
         setTimeout(() => navigate("/consultar-lancamento"), 700);
         messages.mensagemDeSucesso("Lancamento cadastrado com sucesso");
         reset(); //pode ser colocado o valor dos fields como parametro
@@ -143,10 +142,6 @@ function CadastrarLancamento() {
       );
     })
     .finally(() => setLoading(false));
-  }
-
-  const handleLimpar = () => {
-    reset();
   }
 
   const handleCancelar = () => {
