@@ -139,6 +139,7 @@ function NavigationMenuIndicator({
   );
 }
 
+/* eslint-disable react-refresh/only-export-components -- exports include shared style helper */
 export {
   NavigationMenu,
   NavigationMenuList,
@@ -150,3 +151,4 @@ export {
   NavigationMenuViewport,
   navigationMenuTriggerStyle,
 }
+/* eslint-enable react-refresh/only-export-components */
