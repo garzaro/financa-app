@@ -10,12 +10,9 @@ export default function FiltroLancamento(
     ano,
     mes,
     tipoLancamento,
-    limpar,
     onAnoChange,
     onMesChange,
     onTipoLancamentoChange,
-    onLimparChange,
-    onChange
   }) {
 
   // const monthFormatter = new Intl.DateTimeFormat('pt-BR', {month: 'long'});
