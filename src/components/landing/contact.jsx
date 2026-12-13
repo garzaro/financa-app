@@ -8,7 +8,7 @@ import {Loader2} from "lucide-react";
 
 export default function Contact (){
 
-  const { register, handleSubmit, formState:{ errors, isSubmitting }, reset } = useForm({
+  const { register, handleSubmit, formState:{ errors, isSubmitting } } = useForm({
     resolver: zodResolver(schemaContact),
     defaultValues: {
       nomeCompleto: "",
