@@ -1,6 +1,5 @@
 import Navbar from "@/components/template/navbar.jsx";
 import Footer from "@/components/landing/footer.jsx";
-import {useContext} from "react";
 import {AuthContext} from "@/auth/authContext.jsx";
 import {Navigate, Outlet} from "react-router-dom";
 
