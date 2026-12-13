@@ -4,12 +4,9 @@ import FormGroup from "../../components/template/formGroup.jsx";
 import {useForm} from "react-hook-form";
 import ReactPasswordChecklist from "react-password-checklist";
 import {useNavigate} from "react-router-dom";
-import axios from "axios";
-import {mensagemDeErro} from "../../components/utils/toastr";
 
 function FormularioSenha() {
   const [senha, setSenha] = useState('');
-  const [isloading, setIsloading] = useState(false);
   const [isvalid, setIsvalid] = useState(false);
   const [confirmarSenha, setConfirmarSenha] = useState('');
   const {register, handleSubmit, formState: { errors }} = useForm({
