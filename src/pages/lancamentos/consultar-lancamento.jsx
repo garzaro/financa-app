@@ -1,5 +1,5 @@
-import React, {useState, useEffect, useMemo, useCallback, useRef} from 'react';
-import {useLocation, useNavigate, useParams} from "react-router-dom";
+import React, {useState, useMemo, useCallback} from 'react';
+import {useNavigate} from "react-router-dom";
 import {
   Container,
   Paper,
@@ -20,7 +20,7 @@ import { ptBR } from '@mui/x-data-grid/locales';
 import SearchIcon from '@mui/icons-material/Search';
 import AddIcon from '@mui/icons-material/Add';
 import ServiceLancamento from "../../app/service/lancamentoService.js";
-import {LocalStorageService} from "../../app/service/localStorageService.js";
+import {useAuth} from "@/auth/useAuth.js";
 import * as messages from "../../components/utils/toastr.jsx";
 import {useForm} from "react-hook-form";
 
@@ -43,57 +43,36 @@ import {LiaBroomSolid} from "react-icons/lia";
  * []
  * **/
 
-function ConsultarLancamento(props) {
-  /**filtro**/
+function ConsultarLancamento() {
+  /**filtros e resultados vivem só no estado da tela**/
   const [ano, setAno] = useState('');
   const [mes, setMes] = useState('');
   const [tipoLancamento, setTipoLancamento] = useState('');
-  const [limparFiltro, setLimparFiltro] = useState('');
+  const [, setLimparFiltro] = useState('');
   const [lancamento, setLancamento] = useState([]); //rows
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
-  const [openStatusModal, setOpenStatusModal] = useState(false);
+  const [, setOpenStatusModal] = useState(false);
   const [openFilterSheet, setOpenFilterSheet] = useState(false);
   
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   
-  const usuarioLogado = LocalStorageService();
+  const { usuarioLogado } = useAuth();
   const { reset } = useForm();
 
   const navigate = useNavigate();
-  /** para distinguir a saída **/
-  const location = useLocation();
-  /**Ref para rastrear se saiu para editar (única exceção permitida)**/
-  const saiuParaEdicaoRef = useRef(false);
 
   const lancamentoService = useMemo(() => ServiceLancamento(), []);
-
-  // SPEC-02 — useEffect de montagem: restaurar estado
-  useEffect(() => {
-    const filtroSalvo = usuarioLogado.obterItem('_filtros_consulta');
-    const resultadosSalvos = usuarioLogado.obterItem('_resultados_consulta');
-
-    if ( filtroSalvo ) {
-      setAno(filtroSalvo.ano || '');
-      setMes(filtroSalvo.mes || '');
-      setTipoLancamento(filtroSalvo.tipoLancamento || '');
-    }
-    if ( resultadosSalvos ) {
-      setLancamento(resultadosSalvos);
-    }
-  }, []); // executa só na montagem
 
   /**
    * realizar a busca de lancamentos usando filtro
    * **/
   const handleBuscar = useCallback( async () => {
-    const usuario = usuarioLogado.obterItem( '_usuario_logado' );
-    const usuarioID = usuario ? usuario.id : null;
+    const usuarioID = usuarioLogado?.id ?? null;
     if ( !usuarioID ) {
-      console.log('Sua sessão expirou');
       /**ver depois sessao expirada**/
       messages.mensagemDeErro('Sua sessão expirou! Faça login');
       return;
@@ -105,7 +84,7 @@ function ConsultarLancamento(props) {
         ano,
         mes,
         tipoLancamento,
-        usuario: usuario.id
+        usuario: usuarioID
       });
       /**Expectativa - response.data como um array de lançamentos**/
       const data = Array.isArray( lancamentoFiltro.data ) ?
@@ -129,18 +108,13 @@ function ConsultarLancamento(props) {
        */
       setLancamento(dadosNormalizados);
 
-      // SPEC-04 — handleBuscar: persistir após busca bem-sucedida
-      usuarioLogado.salvarItem('_filtros_consulta', { ano, mes, tipoLancamento });
-      usuarioLogado.salvarItem('_resultados_consulta', dadosNormalizados);
-
-    } catch (e) {
+    } catch {
       messages.mensagemDeErro('Falha ao buscar lançamentos')
       /**
        * Limpa a tabela definindo lancamentos (rows) como array vazio
        * evita dados antigos em caso de dar algum erro.
        * **/
       setLancamento([]);
-      usuarioLogado.removerItem('_resultados_consulta');
     } finally {
       /**cleanup**/
       setLoading(false);
@@ -180,8 +154,6 @@ function ConsultarLancamento(props) {
   }, [lancamento, handleAlterarStatusAtual]);
 
   const handleCancelar = useCallback(() => {
-    // SPEC-07 — handleCancelar e handleCandastrarLancamento: caminhos de limpeza
-    saiuParaEdicaoRef.current = false;
     setLoading(true);
     setTimeout(() => navigate('/home'), 1000);
   }, [navigate]);
@@ -190,8 +162,6 @@ function ConsultarLancamento(props) {
    * preparar o fomulario para cadastrar lançamento
    * **/
   const handleCandastrarLancamento = useCallback(() => {
-    // SPEC-07 — handleCancelar e handleCandastrarLancamento: caminhos de limpeza
-    saiuParaEdicaoRef.current = false; // não é edicao, limpa o filtro ao sair da tela
     setLoading(true);
     reset();
     setTimeout(() => navigate('/cadastrar-lancamento'), 1000);
@@ -204,32 +174,8 @@ function ConsultarLancamento(props) {
     setAno('');
     setMes('');
     setTipoLancamento('');
-    usuarioLogado.removerItem('_filtros_consulta');
-    usuarioLogado.removerItem('_resultados_consulta');
     setLancamento([]);
-  }, [usuarioLogado]);
-
-  /**
-   * SPEC-05 — useEffect de sincronização pós-alteração de lista
-   */
-  useEffect(() => {
-    if (lancamento.length > 0) {
-      usuarioLogado.salvarItem('_resultados_consulta', lancamento);
-    }
-  }, [lancamento]);
-
-  /**
-   * SPEC-03 — useEffect de desmontagem: cleanup (fonte de verdade)
-   * **/
-  useEffect(() => {
-    return () => {
-      if (!saiuParaEdicaoRef.current){
-        usuarioLogado.removerItem('_filtros_consulta');
-        usuarioLogado.removerItem('_resultados_consulta');
-      }
-      saiuParaEdicaoRef.current = false; // reset para o próximo ciclo
-    }
-  }, []) // [] garante que o cleanup só roda na desmontagem real
+  }, []);
 
   /**
    * SPEC-08 — Correção de dependências: deletarLancamento
@@ -240,7 +186,7 @@ function ConsultarLancamento(props) {
       .then(() => {
         messages.mensagemDeSucesso("Lançamento excluído com sucesso")
       })
-      .catch((err) => {
+      .catch(() => {
         messages.mensagemDeErro("Erro ao excluir o lançamento");
       });
   }, [ lancamentoService ]);
@@ -270,11 +216,9 @@ function ConsultarLancamento(props) {
   }, [deletarLancamento, selectedId, handleClickCloseDialog]);
 
   /**
-   * SPEC-06 — handleEditarLancamento: única exceção
+   * abrir a edição do lançamento selecionado
    * **/
   const handleEditarLancamento = useCallback((id) => {
-    /**marca como exceção**/
-    saiuParaEdicaoRef.current = true;
     navigate(`/cadastrar-lancamento/${id}`);
   },[navigate])
 
