@@ -25,11 +25,14 @@ function lerFiltrosSalvos(usuarioId) {
     const raw = sessionStorage.getItem(chaveFiltrosCripto(usuarioId));
     if (!raw) return null;
     const p = JSON.parse(raw);
+    const filtroAno = typeof p.filtroAno === 'string' ? p.filtroAno : '';
+    const filtroMes = filtroAno && typeof p.filtroMes === 'string' ? p.filtroMes : '';
+    const filtroMoeda = filtroAno && filtroMes && typeof p.filtroMoeda === 'string' ? p.filtroMoeda : '';
     return {
-      filtroAno: typeof p.filtroAno === 'string' ? p.filtroAno : '',
-      filtroMes: typeof p.filtroMes === 'string' ? p.filtroMes : '',
+      filtroAno,
+      filtroMes,
       filtroCorretora: typeof p.filtroCorretora === 'string' ? p.filtroCorretora : '',
-      filtroMoeda: typeof p.filtroMoeda === 'string' ? p.filtroMoeda : '',
+      filtroMoeda,
     };
   } catch {
     return null;
@@ -138,78 +141,66 @@ function montarLinha(row, index) {
 export default function ConsultarCriptomoeda() {
   const { isAuthenticated, loggedUser } = useAuth();
   const servico = useMemo(() => ServiceCriptomoeda(), []);
-  const [dados, setDados] = useState([]);
-  const [carregando, setCarregando] = useState(false);
+  const [dadosCarregados, setDadosCarregados] = useState([]);
+  const [carregando, setCarregando] = useState(Boolean(isAuthenticated && loggedUser?.id));
 
-  const [filtroAno, setFiltroAno] = useState('');
-  const [filtroMes, setFiltroMes] = useState('');
-  const [filtroCorretora, setFiltroCorretora] = useState('');
-  const [filtroMoeda, setFiltroMoeda] = useState('');
-  const [filtrosHidratados, setFiltrosHidratados] = useState(false);
+  /** Restaura filtros ao voltar de outra rota (ex.: cadastro) na mesma sessão do navegador */
+  const [filtrosIniciais] = useState(() => lerFiltrosSalvos(loggedUser?.id) || {
+    filtroAno: '',
+    filtroMes: '',
+    filtroCorretora: '',
+    filtroMoeda: '',
+  });
+
+  const [filtroAno, setFiltroAno] = useState(filtrosIniciais.filtroAno);
+  const [filtroMes, setFiltroMes] = useState(filtrosIniciais.filtroMes);
+  const [filtroCorretora, setFiltroCorretora] = useState(filtrosIniciais.filtroCorretora);
+  const [filtroMoeda, setFiltroMoeda] = useState(filtrosIniciais.filtroMoeda);
+
+  /** Se o usuário logado mudar, restaura os filtros dele (equivalente ao antigo effect) */
+  const [idFiltros, setIdFiltros] = useState(loggedUser?.id ?? null);
+  if (idFiltros !== (loggedUser?.id ?? null)) {
+    const salvos = lerFiltrosSalvos(loggedUser?.id);
+    setIdFiltros(loggedUser?.id ?? null);
+    setFiltroAno(salvos?.filtroAno ?? '');
+    setFiltroMes(salvos?.filtroMes ?? '');
+    setFiltroCorretora(salvos?.filtroCorretora ?? '');
+    setFiltroMoeda(salvos?.filtroMoeda ?? '');
+  }
+
+  /** Sinaliza carregamento também quando a autenticação muda (antes era feito no effect) */
+  const chaveSessaoAtual = `${isAuthenticated}:${loggedUser?.id ?? ''}`;
+  const [chaveSessao, setChaveSessao] = useState(chaveSessaoAtual);
+  if (chaveSessao !== chaveSessaoAtual) {
+    setCarregando(true);
+    setChaveSessao(chaveSessaoAtual);
+  }
+
+  /** Dados vazios enquanto não há sessão (antes era feito com setState no effect) */
+  const dados = useMemo(
+    () => (isAuthenticated && loggedUser?.id ? dadosCarregados : []),
+    [isAuthenticated, loggedUser?.id, dadosCarregados]
+  );
 
   const mesHabilitado = Boolean(filtroAno);
   const moedaHabilitado = Boolean(filtroAno && filtroMes);
 
-  /** Restaura filtros ao voltar de outra rota (ex.: cadastro) na mesma sessão do navegador */
   useEffect(() => {
-    if (!loggedUser?.id) {
-      setFiltrosHidratados(false);
-      return;
-    }
-    const salvos = lerFiltrosSalvos(loggedUser.id);
-    if (salvos) {
-      setFiltroAno(salvos.filtroAno);
-      setFiltroMes(salvos.filtroMes);
-      setFiltroCorretora(salvos.filtroCorretora);
-      setFiltroMoeda(salvos.filtroMoeda);
-    }
-    setFiltrosHidratados(true);
-  }, [loggedUser?.id]);
-
-  /** Persiste filtros a cada alteração (mantém até nova aba/fechar aba ou Limpar) */
-  useEffect(() => {
-    if (!filtrosHidratados || !loggedUser?.id) return;
-    salvarFiltros(loggedUser.id, {
-      filtroAno,
-      filtroMes,
-      filtroCorretora,
-      filtroMoeda,
-    });
-  }, [filtroAno, filtroMes, filtroCorretora, filtroMoeda, filtrosHidratados, loggedUser?.id]);
-
-  useEffect(() => {
-    if (!filtroAno) {
-      setFiltroMes('');
-      setFiltroMoeda('');
-    }
-  }, [filtroAno]);
-
-  useEffect(() => {
-    if (!filtroMes) {
-      setFiltroMoeda('');
-    }
-  }, [filtroMes]);
-
-  useEffect(() => {
-    if (!isAuthenticated || !loggedUser?.id) {
-      setDados([]);
-      return;
-    }
+    if (!isAuthenticated || !loggedUser?.id) return;
 
     let ativo = true;
-    setCarregando(true);
 
     servico
       .listarPorUsuario(loggedUser.id)
       .then((res) => {
         if (!ativo) return;
         const lista = extrairLista(res.data);
-        setDados(lista.map((row, index) => montarLinha(row, index)));
+        setDadosCarregados(lista.map((row, index) => montarLinha(row, index)));
       })
       .catch(() => {
         if (!ativo) return;
         mensagemDeErro('Não foi possível carregar suas criptomoedas.');
-        setDados([]);
+        setDadosCarregados([]);
       })
       .finally(() => {
         if (ativo) setCarregando(false);
@@ -250,12 +241,23 @@ export default function ConsultarCriptomoeda() {
     return [...s].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   }, [dados, filtroAno, filtroMes]);
 
+  /** Valores efetivos dos filtros dependentes (equivalente aos antigos effects de limpeza) */
+  const mesEfetivo = filtroAno ? filtroMes : '';
+  const moedaEfetiva = filtroAno && filtroMes &&
+    (carregando || (moedasNoPeriodo.length > 0 && moedasNoPeriodo.includes(filtroMoeda)))
+    ? filtroMoeda
+    : '';
+
+  /** Persiste filtros a cada alteração (mantém até nova aba/fechar aba ou Limpar) */
   useEffect(() => {
-    if (carregando || !filtroMoeda) return;
-    if (moedasNoPeriodo.length === 0 || !moedasNoPeriodo.includes(filtroMoeda)) {
-      setFiltroMoeda('');
-    }
-  }, [moedasNoPeriodo, filtroMoeda, carregando]);
+    if (!loggedUser?.id) return;
+    salvarFiltros(loggedUser.id, {
+      filtroAno,
+      filtroMes: mesEfetivo,
+      filtroCorretora,
+      filtroMoeda: moedaEfetiva,
+    });
+  }, [filtroAno, mesEfetivo, filtroCorretora, moedaEfetiva, loggedUser?.id]);
 
   const corretorasPresentes = useMemo(() => {
     const s = new Set();
@@ -273,17 +275,17 @@ export default function ConsultarCriptomoeda() {
         if (r._ano == null || r._ano !== Number(filtroAno)) return false;
       }
 
-      if (filtroMes) {
-        if (r._mes == null || r._mes !== Number(filtroMes)) return false;
+      if (mesEfetivo) {
+        if (r._mes == null || r._mes !== Number(mesEfetivo)) return false;
       }
 
-      if (moedaHabilitado && filtroMoeda) {
-        if (r._moeda !== filtroMoeda) return false;
+      if (moedaEfetiva) {
+        if (r._moeda !== moedaEfetiva) return false;
       }
 
       return true;
     });
-  }, [dados, filtroAno, filtroMes, filtroCorretora, filtroMoeda, moedaHabilitado]);
+  }, [dados, filtroAno, mesEfetivo, filtroCorretora, moedaEfetiva]);
 
   const colunas = useMemo(
     () => [
@@ -343,7 +345,14 @@ export default function ConsultarCriptomoeda() {
               size="small"
               label="Ano"
               value={filtroAno}
-              onChange={(e) => setFiltroAno(e.target.value)}
+              onChange={(e) => {
+                const novoAno = e.target.value;
+                setFiltroAno(novoAno);
+                if (!novoAno) {
+                  setFiltroMes('');
+                  setFiltroMoeda('');
+                }
+              }}
               sx={{ minWidth: 120, '& .MuiOutlinedInput-root': { color: 'grey.200' } }}
               slotProps={{ inputLabel: { shrink: true } }}
             >
@@ -361,9 +370,13 @@ export default function ConsultarCriptomoeda() {
               select
               size="small"
               label="Mês"
-              value={filtroMes}
+              value={mesEfetivo}
               disabled={!mesHabilitado}
-              onChange={(e) => setFiltroMes(e.target.value)}
+              onChange={(e) => {
+                const novoMes = e.target.value;
+                setFiltroMes(novoMes);
+                if (!novoMes) setFiltroMoeda('');
+              }}
               sx={{ minWidth: 160, '& .MuiOutlinedInput-root': { color: 'grey.200' } }}
               slotProps={{ inputLabel: { shrink: true } }}
               helperText={!mesHabilitado ? 'Selecione o ano primeiro' : undefined}
@@ -404,7 +417,7 @@ export default function ConsultarCriptomoeda() {
               select
               size="small"
               label="Moeda"
-              value={moedaHabilitado ? filtroMoeda : ''}
+              value={moedaEfetiva}
               disabled={!moedaHabilitado}
               onChange={(e) => setFiltroMoeda(e.target.value)}
               sx={{ minWidth: 140, '& .MuiOutlinedInput-root': { color: 'grey.200' } }}
