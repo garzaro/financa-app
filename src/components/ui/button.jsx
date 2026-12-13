@@ -57,4 +57,5 @@ function Button({
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared variant helper used alongside component
 export { Button, buttonVariants }
