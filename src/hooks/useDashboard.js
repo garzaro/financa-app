@@ -9,8 +9,6 @@ export function useDashboard() {
 
   useEffect(() => {
     let isMounted = true;
-    setIsLoading(true)
-    setIsError(false)
     getLancamentos()
       .then(data => {
         if (isMounted) {
