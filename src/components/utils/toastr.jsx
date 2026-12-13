@@ -49,15 +49,12 @@ export function errorConsultarLancamento(mensagem){
  **/
 export const toastErrorHandlers = new Map([
   [400, (msg) => toast.error(msg || 'Requisição inválida.')],
-  [401, (msg) => {
+  [401, () => {
     toast.warn('Sua sessão expirou. Faça login novamente.');
-    localStorage.removeItem('token_acesso');
-    //navigate('/login');
-    window.location.href="/login";
   }],
-  [403, (msg) => toast.error('Você não tem permissão para essa ação.')],
-  [404, (msg) => toast.info('Recurso não encontrado.')],
-  [500, (msg) => toast.error('Erro interno no servidor.')],
+  [403, () => toast.error('Você não tem permissão para essa ação.')],
+  [404, () => toast.info('Recurso não encontrado.')],
+  [500, () => toast.error('Erro interno no servidor.')],
 ]);
 
 
