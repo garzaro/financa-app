@@ -18,11 +18,8 @@ export default function AlertDialogSlide(
     open,
     title,
     description,
-    onConfirm,
     onClose,
     name = '',
-    cancel = '',
-    confirm='',
     children,
   }
 ){
@@ -33,7 +30,7 @@ export default function AlertDialogSlide(
       <Dialog
         open={open}
         slots={{
-          transition={Transition}
+          transition: Transition,
         }}
         keepMounted
         onClose={onClose}
