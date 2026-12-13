@@ -19,7 +19,6 @@ export default function Dashboard () {
   const { loggedUser } = useAuth();
   const saldoServico = UsuarioService();
   const [saldo, setSaldo] = useState(0);
-  const [saldoPendente, setSaldoPendente] = useState(0);
 
 
   /**
@@ -40,10 +39,6 @@ export default function Dashboard () {
     }
     buscarSaldo();
   }, [loggedUser, saldoServico]);
-
-  function capitalizar(string){
-    return string.charAt(0).toUpperCase() + string.slice(1);
-  }
 
   return (
     <>
