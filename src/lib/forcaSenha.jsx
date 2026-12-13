@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const getSenhaStrength = (senha) => {
+const getSenhaStrength = (senha) => {
   const checks = [
     (pw) => pw.length >= 8,
     (pw) => /[A-Z]/.test(pw),
