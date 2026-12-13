@@ -1,5 +1,4 @@
 import * as React from "react";
-import {useMemo} from "react";
 import {useForm} from "react-hook-form";
 import {useNavigate, useParams} from "react-router-dom";
 import Astered from "../../components/utils/astered.jsx";
@@ -11,7 +10,6 @@ import {
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import Reply from '@mui/icons-material/Reply';
 import {zodResolver} from "@hookform/resolvers/zod";
-import * as messages from "../../components/utils/toastr.jsx";
 import {useCadastroLancamento} from "../../hooks/lancamentos/useCadastroLancamento";
 import PanoDeFundo from "../../components/feedback/loader.jsx";
 import {LancamentoFormField} from "./lancamentoFormField.jsx";
@@ -19,10 +17,8 @@ import SaveIcon from '@mui/icons-material/Save';
 import UpdateIcon from '@mui/icons-material/Update';
 import CleaningServicesIcon from '@mui/icons-material/CleaningServices';
 import {schemaLancamento} from "./schemaLancamento.js";
-import {useAuth} from "@/auth/useAuth.js";
 
 function CadastrarLancamento() {
-  const { loggedUser } = useAuth();
   const { register, control, handleSubmit, watch,
     formState: { errors, isSubmitting }, reset} =
     useForm({
@@ -53,10 +49,6 @@ function CadastrarLancamento() {
    * receber os parametros da url da rota, extrair o objeto de parâmetros
    * a rota e '/cadastrar-lancamento/:id', 'params' será { id: 'valor' }
    * **/
-
-  const handleLimpar = () => {
-    reset();
-  }
 
   const handleCancelar = () => {
     navigate("/consultar-lancamento");
