@@ -1,15 +1,13 @@
 import {useEffect, useMemo, useState} from 'react';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Paper,
   Typography,
-  TextField,
-  MenuItem,
   Button,
   Stack,
   Box,
-  CircularProgress, Container, Tooltip, IconButton, Grid,
+  CircularProgress, Container, Tooltip, IconButton,
 } from '@mui/material';
 import SaveIcon from '@mui/icons-material/Save';
 import { useAuth } from '@/auth/useAuth.js';
@@ -64,7 +62,7 @@ export default function FormularioCriptomoeda({ onSucesso }) {
   const servicoCriptoMoeda = useMemo(() => ServiceCriptomoeda(), []);
   const navigate = useNavigate ();
   const [loading, setLoading] = useState (false);
-  const [criptoMoedaAtual, setCriptoMoedaAtual] = useState (null);
+  const [_criptoMoedaAtual, setCriptoMoedaAtual] = useState (null);
   const isUpdating = watch ('atualizando');
   const dataEntrada = watch ('dataEntrada');
   /**recebendo os parametros da url da rota**/
