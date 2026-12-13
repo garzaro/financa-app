@@ -1,4 +1,3 @@
-import {useEffect} from "react";
 import {
   FormControl,
   FormHelperText,
@@ -9,12 +8,9 @@ import {
   OutlinedInput,
   Select, TextField
 } from "@mui/material";
-import {Controller, useForm, useFormContext} from "react-hook-form";
+import {Controller} from "react-hook-form";
 import Astered from "../../components/utils/astered.jsx";
-import {useParams} from "react-router-dom";
-import {mensagemDeErro} from "../../components/utils/toastr.jsx";
-
-export function LancamentoFormField({control, register, reset,  errors, id}) {
+export function LancamentoFormField({control, register, errors, id}) {
 
   const meses = [
     { value: '1', label: 'Janeiro' },
@@ -82,7 +78,7 @@ export function LancamentoFormField({control, register, reset,  errors, id}) {
               {...field}
             >
               <MenuItem><em>Selecione</em></MenuItem>
-              {meses.map((mes, index) => (
+              {meses.map((mes) => (
                 <MenuItem key={mes.value} value={mes.value}>
                   {mes.label}
                 </MenuItem>
