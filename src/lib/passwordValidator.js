@@ -1,6 +1,6 @@
 
 const MIN_PASSWORD_LENGTH = 8;
-const SPECIAL_CHAR_REGEX = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g;
+const SPECIAL_CHAR_REGEX = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/g;
 
 const validators = {
   minLength: ( pwd ) => pwd.length >= MIN_PASSWORD_LENGTH,
@@ -10,7 +10,7 @@ const validators = {
   hasSpecialChar: ( pwd ) => SPECIAL_CHAR_REGEX.test( pwd ),
 }
 
-export const validarCriterioSenha = ( password ) =>
+export const validarCriterioSenha = () =>
   Object.fromEntries(
     Object.entries( validators )
   )
