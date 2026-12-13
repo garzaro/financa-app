@@ -1,11 +1,8 @@
-import React, {useEffect, useState} from 'react';
-import axios from "axios";
-import {useAuth} from "@/auth/useAuth.js";
+import React from 'react';
 import { InputText } from 'primereact/inputtext';
 import { Menu } from 'primereact/menu';
 import { PrimeIcons } from 'primereact/api';
 import {Button} from "@/components/ui/button.jsx";
-import UsuarioService from "../../app/service/usuarioService.js";
 import {Link, useNavigate} from "react-router-dom";
 import Hero from "@/components/landing/hero.jsx";
 
@@ -20,8 +17,6 @@ function Home () {
   const handleDashboard = () => {
     navigate("/dashboard");
   };
-
-  const anoAtual = new Date().getFullYear();
 
   return (
     <>
