@@ -24,7 +24,9 @@ export function registrarAvisoDeToken(funcao) {
 function logHabilitado() {
   return import.meta.env?.VITE_ENABLE_HTTP_LOG === "true";
 }
-
+/**
+ * funcao para registrar erros de log habilitado
+ * **/
 function registrarErro(erro) {
   if (!logHabilitado()) return;
 
@@ -40,7 +42,9 @@ function registrarErro(erro) {
 
   console.warn("[http]", registro);
 }
-
+/**
+ *
+ * **/
 function isRotaDeRefresh(config) {
   return (config?.url || "").endsWith("/api/auth/refresh");
 }
