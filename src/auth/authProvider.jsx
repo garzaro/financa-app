@@ -5,8 +5,6 @@ import { setToken, registrarAvisoDeToken, refreshToken } from "@/app/api/interce
 import { AuthContext } from "@/auth/authContext.jsx";
 import { httpClient } from "@/app/api/apiservice.js";
 
-const CHAVE_SESSAO_REFRESH = "financa-app:tem-sessao";
-
 /**
  * Fonte de verdade do estado global de autenticação.
  * O token e o usuário ficam só em memória.
@@ -49,10 +47,8 @@ export function AuthProvider({ children }) {
       const ok = Boolean(tokenNovo);
 
       if (ok) {
-        sessionStorage.setItem(CHAVE_SESSAO_REFRESH, "1");
         auth.login(tokenNovo, usuario);
       } else {
-        sessionStorage.removeItem(CHAVE_SESSAO_REFRESH);
         auth.logout();
       }
 
@@ -62,18 +58,12 @@ export function AuthProvider({ children }) {
 
     registrarAvisoDeToken(handler);
 
-    if (sessionStorage.getItem(CHAVE_SESSAO_REFRESH)) {
-      /**Valida a sessão no backend antes de liberar a rota protegida.**/
-      refreshToken()
-        .catch(() => {
-          sessionStorage.removeItem(CHAVE_SESSAO_REFRESH);
-        })
-        .finally(() => {
-          if (ativo) setIsLoading(false);
-        });
-    } else {
-      setIsLoading(false);
-    }
+    /**Valida a sessão pelo cookie antes de liberar a rota protegida.**/
+    refreshToken()
+      .catch(() => {})
+      .finally(() => {
+        if (ativo) setIsLoading(false);
+      });
 
     return () => {
       ativo = false;
@@ -87,11 +77,6 @@ export function AuthProvider({ children }) {
 
     auth.login(token, usuario);
     setToken(token);
-    if (token) {
-      sessionStorage.setItem(CHAVE_SESSAO_REFRESH, "1");
-    } else {
-      sessionStorage.removeItem(CHAVE_SESSAO_REFRESH);
-    }
     setUsuarioLogado(usuario);
     setIsAutenticado(Boolean(token));
   }, [auth]);
@@ -103,7 +88,6 @@ export function AuthProvider({ children }) {
       // Ignora falha de logout no backend
       void e;
     }
-    sessionStorage.removeItem(CHAVE_SESSAO_REFRESH);
     auth.logout();
     setToken(null);
     setUsuarioLogado(null);
