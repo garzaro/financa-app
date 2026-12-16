@@ -5,7 +5,7 @@ import Apiservice from '../api/apiservice.js';
 
 
 /**
- * Base path para lancamentos API
+ * Base path para lancamentos API - Bundle
  * **/
 const lancamentoApi = Apiservice('api/Fp/lancamento');
 

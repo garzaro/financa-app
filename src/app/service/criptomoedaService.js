@@ -1,6 +1,7 @@
 import Apiservice from '../api/apiservice.js';
 
-const criptomoedaApi = Apiservice('/api/criptomoeda');
+/**bundle**/
+const criptomoedaApi = Apiservice('/api/Fp/criptomoeda');
 
 const ServiceCriptomoeda = () => {
   return {
