@@ -65,11 +65,11 @@ export function classificarFalhaDeRefresh(erro) {
   if (erro?.response?.status !== 401) return null;
 
   const dados = erro.response.data;
-  const temMensagem =
+  const mensagem =
     (typeof dados === "string" && dados.trim().length > 0) ||
     (dados !== null && typeof dados === "object" && Object.keys(dados).length > 0);
 
-  return temMensagem ? "token inválido" : "cookie ausente";
+  return mensagem ? "token inválido" : "cookie ausente";
 }
 
 export function registrarClassificacaoDeRefresh(erro, { habilitado } = {}) {
