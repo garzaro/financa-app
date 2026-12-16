@@ -12,7 +12,9 @@ let avisarTokenRenovado = () => {};
 export function setToken(token) {
   tokenEmMemoria = token || null;
 }
-
+/**
+ * pega o token em memoria
+ * **/
 export function getToken() {
   return tokenEmMemoria;
 }
