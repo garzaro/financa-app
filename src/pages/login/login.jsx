@@ -14,6 +14,7 @@ import { mensagemDeErro } from "@/components/utils/toastr.jsx";
  * TOD0-list
  * [] Apos login, atualizar a pagina volta pra tela de login
  * [] Apos logout o proximo formulario de login esta redirecionado para /
+ * [] Configurar o proxy reverso na VM OCI
  *
  *
  * **/
