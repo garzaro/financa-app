@@ -18,6 +18,7 @@ dist-ssr
 .github/*
 .wrangler*
 wrangler*
+!wrangler.jsonc
 AGENTS.md
 comandosSpec.md
 .yarn/*

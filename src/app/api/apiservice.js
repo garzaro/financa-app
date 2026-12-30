@@ -2,7 +2,7 @@ import axios from "axios";
 import { registrarInterceptores } from "./interceptors.js";
 
 const baseURL = import.meta.env.VITE_API_BASE_URL;
-console.log(baseURL);
+// console.log(baseURL);
 
 /** Cliente HTTP compartilhado. */
 export const httpClient = axios.create({

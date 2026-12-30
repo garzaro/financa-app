@@ -1,5 +1,5 @@
 import Apiservice from '../api/apiservice.js';
-const lancamentoApi = Apiservice('/api/lancamento');
+const lancamentoApi = Apiservice('/lancamento');
 
 export async function getLancamentos() {
   // Call backend API to fetch lancamentos

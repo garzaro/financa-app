@@ -9,7 +9,7 @@ import Apiservice from "../api/apiservice.js";
  *
  * */
 
-const usuarioApi = Apiservice('/api/auth');
+const usuarioApi = Apiservice('/auth');
 
 const ServiceUsuario = () =>{
   return{

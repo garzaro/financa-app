@@ -83,7 +83,7 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(async () => {
     try {
-      await httpClient.post("/api/auth/logout");
+      await httpClient.post("/auth/logout");
     } catch (e) {
       // Ignora falha de logout no backend
       void e;

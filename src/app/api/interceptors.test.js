@@ -112,7 +112,7 @@ describe("registrarInterceptores", () => {
     registrarInterceptores(cliente);
 
     const erro = {
-      config: { url: "/api/auth/sign-in" },
+      config: { url: "/auth/sign-in" },
       response: { status: 401, data: { mensagem: "credenciais inválidas" } },
     };
 
@@ -125,7 +125,7 @@ describe("registrarInterceptores", () => {
     registrarInterceptores(cliente);
 
     const erro = {
-      config: { url: "/api/auth/refresh" },
+      config: { url: "/auth/refresh" },
       response: { status: 401, data: "" },
     };
 
@@ -138,11 +138,11 @@ describe("registrarInterceptores", () => {
     registrarInterceptores(cliente);
 
     const erroA = {
-      config: { url: "/api/lancamentos" },
+      config: { url: "/lancamentos" },
       response: { status: 401, data: "" },
     };
     const erroB = {
-      config: { url: "/api/usuarios" },
+      config: { url: "/usuarios" },
       response: { status: 401, data: "" },
     };
 

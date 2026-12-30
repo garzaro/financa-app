@@ -48,11 +48,11 @@ function registrarErro(erro) {
  *
  * **/
 function isRotaDeRefresh(config) {
-  return (config?.url || "").endsWith("/api/auth/refresh");
+  return (config?.url || "").endsWith("/auth/refresh");
 }
 
 function isRotaDeLogin(config) {
-  return (config?.url || "").endsWith("/api/auth/sign-in");
+  return (config?.url || "").endsWith("/auth/sign-in");
 }
 
 /**
@@ -89,7 +89,7 @@ function jaTemAuthorization(config) {
 function executarRefreshComCliente(client) {
   if (!renovacaoEmAndamento) {
     renovacaoEmAndamento = client
-      .post("/api/auth/refresh")
+      .post("/auth/refresh")
       .then((resposta) => {
         const tokenNovo = resposta.data?.accessToken ||
           resposta.data?.token ||
