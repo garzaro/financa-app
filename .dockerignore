@@ -1,0 +1,18 @@
+# frontend/.dockerignore
+node_modules
+dist/
+**/target/
+**/node_modules/
+**/.git/
+**/dist/
+.env
+.junie
+.specify
+.dockerignore
+.env
+AGENTS.md
+CLAUDE.md
+comandosSpec.md
+SECURITY.md
+docs/*
+

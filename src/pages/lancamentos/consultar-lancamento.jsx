@@ -92,7 +92,7 @@ function ConsultarLancamento() {
         lancamentoFiltro.data : ( lancamentoFiltro.data?.content || [] );
       /**Normalizar dados para linhas do DataGrid esperado; garantir um campo de id**/
       const dadosNormalizados = data.map((lancamentos) => ({
-        id: lancamentos.id,
+        id: lancamentos.uuid,
         descricao: lancamentos.descricao ?? '-',
         valor: lancamentos.valor ?? 0,
         tipoLancamento: lancamentos.tipoLancamento ?? '-', //lancamentos.tipoLancamento ??

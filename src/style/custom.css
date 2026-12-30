@@ -342,6 +342,15 @@ pre{
 
 /*MINHAS ADIÇÕES*/
 
+@media (max-width: 767px) {
+    .mobile-nav .dropdown-menu {
+        position: static;
+        float: none;
+        width: 100%;
+        margin: 0.25rem 0 0;
+    }
+}
+
 #inputNome::placeholder {
     color: #757474;
 }

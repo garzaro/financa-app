@@ -34,13 +34,13 @@ function Navbar () {
       <header className="fixed top-0 left-0 right-0 bg-zinc-900 border-b border-gray-500 z-50 ">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           {/** Logo **/}
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-pink-900 to-pink-500 rounded-lg flex
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="w-10 h-10 shrink-0 bg-gradient-to-br from-pink-900 to-pink-500 rounded-lg flex
             items-center justify-center "
             >
               <span className="text-zinc-200 font-bold text-lg " style={{ fontFamily: "Poppins" }}> FP </span>
             </div>
-            <span className="text-zinc-400 font-bold text-xl " style={{ fontFamily: "Poppins" }}>
+            <span className="truncate text-zinc-400 font-bold text-base sm:text-xl " style={{ fontFamily: "Poppins" }}>
               Finança Pessoal
             </span>
           </div>
@@ -138,7 +138,9 @@ function Navbar () {
           {/** Mobile Menu Button **/}
           <div className="md:hidden flex items-center">
             <button
-              className="text=gray-700 focus:outline-none"
+              className="ml-3 shrink-0 text-gray-300 focus:outline-none"
+              aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen( !mobileMenuOpen )}
             >
               { mobileMenuOpen ? (
@@ -154,7 +156,7 @@ function Navbar () {
         {/** Mobile Navigation **/}
         { mobileMenuOpen && (
           <div className="md:hidden border-t  border-gray-500 bg-zinc-800">
-            <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
+            <nav className="mobile-nav container mx-auto px-4 py-4 flex flex-col gap-4">
               {/*{ !isLoggedIn && navItems.map((item) => (*/}
               {/*  <a*/}
               {/*    key={item.label}*/}
@@ -166,23 +168,25 @@ function Navbar () {
               {/*  </a>*/}
               {/*))}*/}
 
-              <ul className="flex items-center  px-4 mt-4 gap-12">
+              <ul className="m-0 flex flex-col items-stretch gap-3 p-0">
                 {/*isLoggedIn*/}
-                { isAuthenticated ? (
+                { isAutenticado ? (
                   <>
-                    <NavbarItem id="home" label="Home" to="/home" />
+                    <NavbarItem id="home-mobile" label="Home" to="/home" onClick={() => setMobileMenuOpen(false)} />
                     <NavbarItem
-                      id="lancamento"
+                      id="lancamento-mobile"
                       label="Lancamento"
+                      onClick={() => setMobileMenuOpen(false)}
                       items={[
                         { label: "Cadastrar Lançamento", to: "/cadastrar-lancamento" },
                         { label: "Consultar Lançamento", to: "/consultar-lancamento" },
                       ]}
                     />
                     <NavbarItem
-                      id="criptomoedas"
+                      id="criptomoedas-mobile"
                       label="Criptomoedas"
                       to="/consultar-criptomoedas"
+                      onClick={() => setMobileMenuOpen(false)}
                       items={[
                         { label: 'Cadastrar moedas', to: '/cadastrar-criptomoedas' },
                         { label: 'Consultar moedas', to: '/consultar-criptomoedas' },
@@ -195,7 +199,8 @@ function Navbar () {
                       key={item.label}
                       href={item.href}
                       className="text-gray-600 hover:text-zinc-900 transition-colors duration-300
-                      text-lg font-medium "
+                      py-2 text-lg font-medium "
+                      onClick={() => setMobileMenuOpen(false)}
                     >
                       {item.label}
                     </a>
@@ -203,7 +208,7 @@ function Navbar () {
                 )}
               </ul>
               {/*isLoggedIn*/}
-              { isAuthenticated ? (
+              { isAutenticado ? (
                 <Button
                   variant="outline"
                   className="w-full border-gray-900 rounded text-gray-900 hover:bg-gray-500 mt-2 "

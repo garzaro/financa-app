@@ -13,7 +13,7 @@ const ServiceLancamento = () => {
 
   return {
     salvarLancamento: (lancamento) => {
-      return lancamentoApi.post('', lancamento);
+      return lancamentoApi.post('/reg/lancamento', lancamento);
     },
 
     deletarLancamento: (id) => {

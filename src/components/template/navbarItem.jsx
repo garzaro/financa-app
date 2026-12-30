@@ -1,35 +1,58 @@
-import React from "react";
-// import {Link} from "react-router-dom"; to={item.href}
-import {Link, Outlet} from 'react-router-dom';
+import React, {useRef, useState} from "react";
+import {Link} from 'react-router-dom';
 
 const NavbarItem = ({label, to, id, items, onClick}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const triggerRef = useRef(null);
 
   const hasChildren = items && items.length > 0;
 
   if (hasChildren) {
     return (
-      <li className="dropdown ">
-        <Link
-          //nav-link
-          className="nav-link dropdown-toggle"
-          to={to}
+      <React.Fragment key={id}>
+        {isOpen && (
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 z-40"
+            onPointerDown={() => {
+              setIsOpen(false);
+              triggerRef.current?.blur();
+            }}
+          />
+        )}
+      <li className={`relative list-none ${isOpen ? "z-[60]" : ""}`}>
+        <button
+          ref={triggerRef}
+          type="button"
+          className="nav-link flex w-full items-center justify-between gap-2 border-0 bg-transparent text-left"
           id={id}
-          // onClick={onClick}
-          role="button"
-          data-bs-toggle="dropdown"
-          aria-expanded="false"
-          /**para evitar scroll ao top*/
-          // onClick={(e) => e.preventDefault()}
+          aria-haspopup="true"
+          aria-expanded={isOpen}
+          aria-controls={`${id}-submenu`}
+          onClick={() => setIsOpen((open) => !open)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setIsOpen(false);
+          }}
         >
-          {label}
-        </Link>
-        <ul className="dropdown-menu bg-primary border-primary-subtle" aria-labelledby={id}>
+          <span>{label}</span>
+          <span aria-hidden="true" className="text-xs">{isOpen ? "▲" : "▼"}</span>
+        </button>
+        <ul
+          id={`${id}-submenu`}
+          className={`dropdown-menu bg-primary border-primary-subtle ${isOpen ? "show" : ""}`}
+          aria-labelledby={id}
+          hidden={!isOpen}
+        >
 
           {items.map((item, i) => (
             <li key={i}>
               <Link
-                className="text-white link-success bg-opacity-50 dropdown-item " underline="none"
+                className="text-white link-success bg-opacity-50 dropdown-item"
                 to={item.to}
+                onClick={() => {
+                  setIsOpen(false);
+                  onClick?.();
+                }}
               >
                 {item.label}
               </Link>
@@ -37,6 +60,7 @@ const NavbarItem = ({label, to, id, items, onClick}) => {
           ))}
         </ul>
       </li>
+      </React.Fragment>
     );
   }
   return (

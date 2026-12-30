@@ -1,0 +1,45 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+# *.*
+
+# Editor directories and files
+.junie/*
+.github/*
+.wrangler*
+wrangler*
+AGENTS.md
+comandosSpec.md
+.yarn/*
+.yarn*
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+nota.jsx
+notes.mds
+# .env
+*.svg
+README.md
+*.log
+.env
+.agents/*
+openspec/*
+specs
+.claude
+.specify
