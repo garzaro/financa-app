@@ -9,6 +9,7 @@ import FormGroup from "@/components/template/formGroup.jsx";
 import SenhaVisibilityToggle from "@/components/utils/senhaVisibilityToggle.jsx";
 import PanoDeFundo from "@/components/feedback/loader.jsx";
 import { mensagemDeErro } from "@/components/utils/toastr.jsx";
+import ThemeToggle from "@/components/ui/theme-toggle.jsx";
 
 /**
  * TOD0-list
@@ -68,35 +69,37 @@ function LoginForm() {
     > {/**min-vh-100**/}
       <div className="row justify-content-center ">
         {/* Header */}
-        <header className="bg-zinc-900 shadow-sm border-b border-gray-600 py-4 px-6 flex
-        justify-between items-center"
+        <header className="app-header py-4 px-6 flex justify-between items-center gap-4 flex-wrap"
         >
           <div className="flex items-center gap-2">
             <div className="bg-emerald-600 p-2 rounded-lg animate-pulse"></div>
-            <span className="text-xl font-bold text-gray-300 tracking-tight">
+            <span className="text-xl font-bold app-header__brand tracking-tight">
               <Link to="/" className="text-decoration-none">
                 Finanças Pessoais
               </Link>
             </span>
           </div>
 
-          <nav>
-            <span className="text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-all ">
-              <Tooltip
-                title="Se ainda não possui acesso, clique no link,
-              crie sua conta e obtenha acesso ao Financas Pessoais."
-                placement="right-end"
+          <div className="flex items-center gap-4 flex-wrap">
+            <ThemeToggle />
+            <nav className="flex items-center gap-2">
+              <span className="text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-all ">
+                <Tooltip
+                  title="Se ainda não possui acesso, clique no link,
+                crie sua conta e obtenha acesso ao Financas Pessoais."
+                  placement="right-end"
+                >
+                  <span >Ainda não tem conta?</span>
+                </Tooltip>
+              </span>
+              <Link
+                to="/join/sign-up"
+                className="text-sm font-semibold hover:text-emerald-700 transition-all"
               >
-                <span >Ainda não tem conta?</span>
-              </Tooltip>
-            </span>
-            <Link
-              to="/join/sign-up"
-              className="text-sm min-h-screen font-semibold hover:text-emerald-700 transition-all"
-            >
-              <span className="underline"> Cadastre-se </span>
-            </Link>
-          </nav>
+                <span className="underline"> Cadastre-se </span>
+              </Link>
+            </nav>
+          </div>
         </header>
 
         <div className="col-md-6 ">
