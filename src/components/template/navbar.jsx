@@ -4,6 +4,7 @@ import {useNavigate} from 'react-router-dom';
 import NavbarItem from "@/components/template/navbarItem.jsx";
 import {Button} from "@/components/ui/button.jsx";
 import {useAuth} from "@/auth/useAuth.js";
+import ThemeToggle from "@/components/ui/theme-toggle.jsx";
 
 /** NAVEGACAO SPA - HEADER **/
 function Navbar () {
@@ -31,22 +32,22 @@ function Navbar () {
   return(
     <>
       {/*bootstrap fixed-top*/}
-      <header className="fixed top-0 left-0 right-0 bg-zinc-900 border-b border-gray-500 z-50 ">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+      <header className="app-header fixed top-0 left-0 right-0 z-50 ">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between gap-4">
           {/** Logo **/}
           <div className="flex min-w-0 items-center gap-2">
-            <div className="w-10 h-10 shrink-0 bg-gradient-to-br from-pink-900 to-pink-500 rounded-lg flex
+            <div className="w-10 h-10 shrink-0 bg-linear-to-br from-pink-900 to-pink-600 rounded-lg flex
             items-center justify-center "
             >
-              <span className="text-zinc-200 font-bold text-lg " style={{ fontFamily: "Poppins" }}> FP </span>
+              <span className="text-zinc-100 font-bold text-lg " style={{ fontFamily: "Poppins" }}> FP </span>
             </div>
-            <span className="truncate text-zinc-400 font-bold text-base sm:text-xl " style={{ fontFamily: "Poppins" }}>
+            <span className="app-header__brand truncate font-bold text-base sm:text-xl " style={{ fontFamily: "Poppins" }}>
               Finança Pessoal
             </span>
           </div>
 
           {/** Desktop navigation **/}
-          <nav className="hidden md:flex item-center gap-8 " style={{ fontFamily: "Poppins" }}>
+          <nav className="hidden md:flex items-center gap-8 " style={{ fontFamily: "Poppins" }}>
             {/*mr-64*/}
             <ul className="flex items-center  px-4 mt-4 gap-12">
               {/*isLoggedIn*/}
@@ -76,8 +77,7 @@ function Navbar () {
                   <a
                     key={item.label}
                     href={item.href}
-                    className="text-gray-600 hover:text-zinc-900 transition-colors duration-300
-                    text-lg font-medium "
+                    className="app-header__link transition-colors duration-300 text-lg font-medium "
                   >
                     { item.label }
                   </a>
@@ -87,14 +87,15 @@ function Navbar () {
           </nav>
 
           {/** Desktop Login Button **/}
-          <div className="hidden md:block">
+          <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
             {/*isLoggedIn*/}
             { isAutenticado ? (
               <div className="flex items-center gap-4">
 
                 {/** USUARIO  LOGADO **/}
                 <div className="flex items-center gap-2">
-                  <div className="w-48 h-9 text-sm bg-linear-to-br from-zinc-900 to-pink-600 rounded-lg flex
+                  <div className="px-3 h-9 text-sm bg-linear-to-br from-zinc-900 to-pink-600 rounded-lg flex
                   items-center justify-center "
                   >
                     <span className="text-zinc-200 font-bold text-sm " style={{ fontFamily: "Poppins" }}>
@@ -105,19 +106,12 @@ function Navbar () {
                         </p>
                       )}
                     </span>
-                    {/*{ (usuarioLogado?.nomeCompleto || usuarioLogado?.email) && (*/}
-                    {/*  <div>*/}
-                    {/*    <span>*/}
-                    {/*      { usuarioLogado.nomeCompleto || usuarioLogado.email }*/}
-                    {/*    </span>*/}
-                    {/*  </div>*/}
-                    {/*)}*/}
                   </div>
                 </div>
 
                 <Button
                   variant="outline"
-                  className="border-gray-800 rounded text-gray-900 hover:bg-gray-500 "
+                  className="app-header__link rounded"
                   style={{ fontFamily: "Poppins" }}
                   onClick={ handleLogout }
                 >
@@ -126,7 +120,8 @@ function Navbar () {
               </div>
             ) : (
               <Button
-                className="bg-zinc-100 hover:bg-zinc-300 rounded text-gray-900 transiton-colors duration-300 "
+                className="bg-zinc-100 hover:bg-zinc-200 rounded text-gray-900 transiton-colors duration-300
+                 dark:bg-zinc-200 dark:hover:bg-zinc-100"
                 style={{ fontFamily: "Poppins" }}
                 onClick={ handleLogin }
               >
@@ -136,17 +131,18 @@ function Navbar () {
           </div>
 
           {/** Mobile Menu Button **/}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle />
             <button
-              className="ml-3 shrink-0 text-gray-300 focus:outline-none"
+              className="ml-1 shrink-0 app-header__brand focus:outline-none"
               aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen( !mobileMenuOpen )}
             >
               { mobileMenuOpen ? (
-                <span  className="text-4xl w-6 h-6 text-pink-700 ">&times;</span>
+                <span  className="text-4xl w-6 h-6 text-pink-500 ">&times;</span>
               ) : (
-                <span className="text-2xl w-6 h-6 text-zinc-300 ">&#9776;</span>
+                <span className="text-2xl w-6 h-6 ">&#9776;</span>
                 )}
             </button>
           </div>
@@ -155,19 +151,8 @@ function Navbar () {
 
         {/** Mobile Navigation **/}
         { mobileMenuOpen && (
-          <div className="md:hidden border-t  border-gray-500 bg-zinc-800">
+          <div className="md:hidden border-t app-header border-x-0 border-b-0">
             <nav className="mobile-nav container mx-auto px-4 py-4 flex flex-col gap-4">
-              {/*{ !isLoggedIn && navItems.map((item) => (*/}
-              {/*  <a*/}
-              {/*    key={item.label}*/}
-              {/*    href={item.href}*/}
-              {/*    className="text-gray-600 hover:text-blue-900 transition-colors py-2 text-lg font-medium "*/}
-              {/*    onClick={() => setMobileMenuOpen( false )}*/}
-              {/*  >*/}
-              {/*    {item.label}*/}
-              {/*  </a>*/}
-              {/*))}*/}
-
               <ul className="m-0 flex flex-col items-stretch gap-3 p-0">
                 {/*isLoggedIn*/}
                 { isAutenticado ? (
@@ -198,8 +183,7 @@ function Navbar () {
                     <a
                       key={item.label}
                       href={item.href}
-                      className="text-gray-600 hover:text-zinc-900 transition-colors duration-300
-                      py-2 text-lg font-medium "
+                      className="app-header__link transition-colors duration-300 py-2 text-lg font-medium "
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {item.label}
@@ -211,7 +195,7 @@ function Navbar () {
               { isAutenticado ? (
                 <Button
                   variant="outline"
-                  className="w-full border-gray-900 rounded text-gray-900 hover:bg-gray-500 mt-2 "
+                  className="w-full app-header__link rounded mt-2 "
                   style={{ fontFamily: "Poppins" }}
                   onClick={() => {
                     handleLogout();
@@ -223,10 +207,9 @@ function Navbar () {
               ) : (
                 <Button
                   variant="outline"
-                  className="w-full border-gray-900 rounded text-gray-900 hover:bg-gray-500 mt-2 "
+                  className="w-full app-header__link rounded mt-2 "
                   style={{ fontFamily: "Poppins" }}
                   onClick={() => {
-                    // window.location.toString.href = getLoginUrl();
                     navigate('/sign-in');
                     setMobileMenuOpen( false );
                 }}
@@ -242,28 +225,3 @@ function Navbar () {
   );
 };
 export default Navbar;
-
-// {isLoggedIn && (
-//   <div className="collapse navbar-collapse" id="navbarNav">
-//     <ul className="navbar-nav mx-5">
-//       <NavbarItem
-//         id="lancamento"
-//         label="Lancamento"
-//         items={[
-//           { label: "Cadastrar Lançamento", to: "/cadastrar-lancamento" },
-//         ]}
-//       />
-//     </ul>
-//   </div>
-// )}
-//
-// {!isLoggedIn &&
-// navItems.map((item) => (
-//   <a
-//     key={item.label}
-//     href={item.href}
-//     className="text-gray-600 hover:text-zinc-900 transition-colors duration-300 text-lg font-medium"
-//   >
-//     {item.label}
-//   </a>
-// ))}
