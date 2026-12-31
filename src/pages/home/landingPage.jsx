@@ -10,7 +10,7 @@ import Contact from "@/components/landing/contact.jsx";
 export default function LandingPage() {
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background text-foreground">
       <main>
         <>
           <Hero />
@@ -29,7 +29,7 @@ export default function LandingPage() {
 {/*CONTINUAR COM A PAGINA LOGADO, SE TIVER LOGADO MAIN NAO RENDERIZA, VER A QUESTAO DE TERNARIO COM HOME SE NAO TIVER LOGADO HOME NAO APARECE*/}
 /**
  *  return (
- *     <div className="min-h-screen bg-white">
+ *     <div className="min-h-screen bg-background text-foreground">
  *       <Navbar />
  *       <main>
  *         { isLogged ? (
