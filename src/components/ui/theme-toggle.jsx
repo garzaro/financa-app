@@ -70,7 +70,8 @@ export function ThemeToggle({ className = '' }) {
                   setMode(value);
                   setOpen(false);
                 }}
-                className={`theme-toggle__btn flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-[11px] transition-colors duration-200 ${
+                className={`theme-toggle__btn flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 
+                text-[11px] transition-colors duration-200 ${
                   active ? 'theme-toggle__btn--active' : ''
                 }`.trim()}
               >
