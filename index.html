@@ -1,9 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var key = 'financa-theme';
+          var mode = localStorage.getItem(key);
+          if (mode !== 'light' && mode !== 'dark' && mode !== 'system') mode = 'system';
+          var dark = mode === 'dark' || (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var theme = dark ? 'dark' : 'light';
+          var root = document.documentElement;
+          root.classList.toggle('dark', dark);
+          root.dataset.theme = theme;
+          root.dataset.bsTheme = theme;
+          root.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
 
 <!--    de acordo com a documentação -->
 <!--    <link href="./src/style/globals.css" rel="stylesheet" />-->

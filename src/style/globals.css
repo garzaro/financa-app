@@ -80,37 +80,38 @@
 }
 
 .dark {
-  --background: oklch(0.13 0.028 261.692);
-  --foreground: oklch(0.985 0.002 247.839);
-  --card: oklch(0.21 0.034 264.665);
-  --card-foreground: oklch(0.985 0.002 247.839);
-  --popover: oklch(0.21 0.034 264.665);
-  --popover-foreground: oklch(0.985 0.002 247.839);
-  --primary: oklch(0.928 0.006 264.531);
-  --primary-foreground: oklch(0.21 0.034 264.665);
-  --secondary: oklch(0.278 0.033 256.848);
-  --secondary-foreground: oklch(0.985 0.002 247.839);
-  --muted: oklch(0.278 0.033 256.848);
-  --muted-foreground: oklch(0.707 0.022 261.325);
-  --accent: oklch(0.278 0.033 256.848);
-  --accent-foreground: oklch(0.985 0.002 247.839);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.21 0.034 264.665);
-  --sidebar-foreground: oklch(0.985 0.002 247.839);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0.002 247.839);
-  --sidebar-accent: oklch(0.278 0.033 256.848);
-  --sidebar-accent-foreground: oklch(0.985 0.002 247.839);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  /* carvão/ardósia (não preto puro) */
+  --background: #1c2027;
+  --foreground: #eceff3;
+  --card: #262c35;
+  --card-foreground: #eceff3;
+  --popover: #262c35;
+  --popover-foreground: #eceff3;
+  --primary: #e6e9ee;
+  --primary-foreground: #1c2027;
+  --secondary: #2f3640;
+  --secondary-foreground: #eceff3;
+  --muted: #2f3640;
+  --muted-foreground: #aeb7c2;
+  --accent: #343c47;
+  --accent-foreground: #eceff3;
+  --destructive: #d46a6a;
+  --border: #3a424d;
+  --input: #3a424d;
+  --ring: #c46a8a;
+  --chart-1: #6ea8d8;
+  --chart-2: #6fc2a3;
+  --chart-3: #e0b46a;
+  --chart-4: #b89adf;
+  --chart-5: #d48aa3;
+  --sidebar: #232830;
+  --sidebar-foreground: #eceff3;
+  --sidebar-primary: #c46a8a;
+  --sidebar-primary-foreground: #eceff3;
+  --sidebar-accent: #2f3640;
+  --sidebar-accent-foreground: #eceff3;
+  --sidebar-border: #3a424d;
+  --sidebar-ring: #c46a8a;
 }
 
 @layer base {
@@ -119,5 +120,81 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+:root {
+  --app-header-bg: #f6f7f9;
+  --app-header-border: #d9dee5;
+  --app-header-text: #1f252d;
+  --app-header-muted: #5a6470;
+  --app-header-brand: #2a3038;
+  --theme-toggle-bg: #ffffff;
+  --theme-toggle-border: #d6dbe3;
+  --theme-toggle-text: #5a6470;
+  --theme-toggle-active-bg: #f1e7ec;
+  --theme-toggle-active-text: #1f252d;
+}
+
+.dark {
+  --app-header-bg: #232830;
+  --app-header-border: #3a424d;
+  --app-header-text: #eceff3;
+  --app-header-muted: #b7c0ca;
+  --app-header-brand: #eceff3;
+  --theme-toggle-bg: #2b323c;
+  --theme-toggle-border: #454e5a;
+  --theme-toggle-text: #c3ccd6;
+  --theme-toggle-active-bg: #3a2f38;
+  --theme-toggle-active-text: #f2f4f7;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body,
+.app-header,
+.theme-toggle__btn,
+.theme-transition,
+.theme-transition input,
+.theme-transition textarea,
+.theme-transition a,
+.theme-transition [data-slot="card"],
+.theme-transition [data-slot="button"] {
+  transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+}
+
+/* Bootstrap (sem camada) define cor própria para a e code; alinha ao tema */
+.theme-transition a,
+.theme-transition code {
+  color: var(--muted-foreground);
+}
+
+.theme-transition a:hover {
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .app-header,
+  .theme-toggle__btn,
+  .theme-transition,
+  .theme-transition input,
+  .theme-transition textarea,
+  .theme-transition a,
+  .theme-transition [data-slot="card"],
+  .theme-transition [data-slot="button"] {
+    transition: none;
   }
 }
