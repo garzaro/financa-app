@@ -5,39 +5,39 @@ export default function Footer (){
   const anoAtual = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 text-gray-300">
+    <footer className="theme-transition bg-card text-card-foreground border-t border-border">
       <div className="container mx-auto px-4 py-16">
         {/** conteudo principal do rodapé **/}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/** brand **/}
           <div>
             <div className="flex items-center gap-4 mb-4">
-              <div className="w-10 h-10 bg-linear-to-br from-pink-900 to-pink-500 rounded-lg flex items-center
+              <div className="w-10 h-10 bg-linear-to-br from-pink-900 to-pink-600 rounded-lg flex items-center
                justify-center"
               >
-                <span className="text-zinc-300 font-bold"> FP </span>
+                <span className="text-white font-bold"> FP </span>
               </div>
-              <span className="text-zinc-300 text-sm font-bold"> Fincanças Pessoais </span>
+              <span className="text-card-foreground text-sm font-bold"> Fincanças Pessoais </span>
             </div>
-            <p className="text-zinc-300 text-sm"> Sua liberdade fincanceira </p>
+            <p className="text-muted-foreground text-sm"> Sua liberdade fincanceira </p>
           </div>
 
           {/** Produto **/}
           <div>
-            <h4 className="font-bold text-zinc-300 mb-4"> Produto </h4>
-            <ul className="space-y-2 text-sm text-gray-300">
+            <h4 className="font-bold text-card-foreground mb-4"> Produto </h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="">
-                <a href="#services" className="hover:text-zinc-800 transition-colors">
+                <a href="#services" className="text-muted-foreground hover:text-foreground transition-colors">
                   Serviços
                 </a>
               </li>
               <li className="">
-                <a href="#about" className="hover:text-zinc-800 transition-colors">
+                <a href="#about" className="text-muted-foreground hover:text-foreground transition-colors">
                   Sobre
                 </a>
               </li>
               <li className="">
-                <a href="#" className="hover:text-zinc-800 transition-colors">
+                <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
                   Blog
                 </a>
               </li>
@@ -46,15 +46,15 @@ export default function Footer (){
 
           {/** Empresa **/}
           <div>
-            <h4 className="font-bold text-zinc-300 mb-4"> Empresa </h4>
-              <ul className="space-y-2 text-sm text-gray-300">
+            <h4 className="font-bold text-card-foreground mb-4"> Empresa </h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <a href="#" className="hover:text-zinc-800 transition-colors">
+                  <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
                     Sobre nós
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-zinc-800 transition-colors">
+                  <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
                     Contato
                   </a>
                 </li>
@@ -63,25 +63,25 @@ export default function Footer (){
 
           {/** Legal **/}
           <div>
-            <h4 className="font-bold text-zinc-300 mb-4"> Legal </h4>
-            <ul className="space-y-2 text-sm text-gray-300">
+            <h4 className="font-bold text-card-foreground mb-4"> Legal </h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="#" className="hover:text-zinc-800 transition-colors">
+                <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
                   Privacidade
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-zinc-800 transition-colors">
+                <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
                   Termos de Serviço
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-zinc-800 transition-colors">
+                <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
                   Segurança
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-zinc-800 transition-colors">
+                <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
                   Cookies
                 </a>
               </li>
@@ -90,17 +90,17 @@ export default function Footer (){
         </div>
 
         {/** Divider **/}
-        <div className="border-t border-gray-400 pt-8">
+        <div className="border-t border-border pt-8">
           {/** bottom section **/}
-          <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-300 ">
+          <div className="flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground ">
             <p>
               &copy; { anoAtual } Finanças Pessoais. Todos os direitos tortos.
               Desenvolvido por
-              <code>
+              <code className="text-muted-foreground">
                 <i className="capitalize"> cleber garzaro </i>
                 <Link
                   to="https://github.com/garzaro"
-                  className="hover:text-zinc-800 transition-colors text-decoration-none"
+                  className="text-muted-foreground hover:text-foreground transition-colors text-decoration-none"
                   target="_blank"
                 >
                   Github
@@ -109,15 +109,15 @@ export default function Footer (){
             </p>
 
             <div className="flex gap-6 mt-4 md:mt-0">
-              <a href="#" className="hover:text-zinc-800 transition-colors">
+              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
                 Facebook
               </a>
 
-              <a href="#" className="hover:text-zinc-800 transition-colors">
+              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
                 Instagram
               </a>
 
-              <a href="#" className="hover:text-zinc-800 transition-colors">
+              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
                 Linkedin
               </a>
             </div>
