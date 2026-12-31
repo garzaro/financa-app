@@ -10,6 +10,7 @@ import {Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle} f
 import Button from "@mui/material/Button";
 import {mensagemDeAlerta, mensagemDeSucesso} from "@/components/utils/toastr.jsx";
 import ServiceUsuario from "@/app/service/usuarioService.js";
+import ThemeToggle from "@/components/ui/theme-toggle.jsx";
 
 
 const INITIAL_CRITERIA = {
@@ -67,8 +68,8 @@ export default function RedefinirSenha() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-900 flex flex-col">
-      <header className="fixed top-0 left-0 right-0 bg-zinc-950 backdrop-blur-sm shadow-md py-4 px-4 md:px-6 flex
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <header className="app-header fixed top-0 left-0 right-0 backdrop-blur-sm shadow-md py-4 px-4 md:px-6 flex
       flex-col sm:flex-row justify-between items-center z-50 gap-4"
       >
         <div className="flex items-center gap-2">
@@ -77,22 +78,25 @@ export default function RedefinirSenha() {
           >
             FP
           </div>
-          <span className="text-lg md:text-xl font-bold text-gray-300 tracking-tight"
+          <span className="text-lg md:text-xl font-bold app-header__brand tracking-tight"
                 style={{ fontFamily: "Poppins" }}
           >
             Finanças Pessoais
           </span>
         </div>
-        <nav className="flex items-center gap-2">
-          <span className="text-lg md:text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-all">
-            Ainda não tem conta?
-          </span>
-          <Link
-            to="/register"
-            className="text-xs md:text-sm font-semibold hover:text-emerald-700 transition-all">
-            <span className="underline text-gray-300"> Cadastre-se </span>
-          </Link>
-        </nav>
+        <div className="flex items-center gap-4 flex-wrap">
+          <ThemeToggle />
+          <nav className="flex items-center gap-2">
+            <span className="text-lg md:text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-all">
+              Ainda não tem conta?
+            </span>
+            <Link
+              to="/register"
+              className="text-xs md:text-sm font-semibold hover:text-emerald-700 transition-all">
+              <span className="underline app-header__muted"> Cadastre-se </span>
+            </Link>
+          </nav>
+        </div>
       </header>
 
       <div className="flex-1 flex items-center justify-center p-4 pt-24 pb-12">
